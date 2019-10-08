@@ -53,7 +53,6 @@
 |add $d,$a,$b|R|$d = $a + $b|加算|
 |sub $d,$a,$b|R|$d = $a - $b|減算|
 |addi $d,$a,C|I|$d = $a + C (signed)|定数加算|
-|subi $d,$a,C|I|$d = $a - C (signed)|定数減算|
 |lw $d,$a,C|I|$d = Memory[$a + C]|load|
 |sw $d,$a,C|I|Memory[$a + C] = $d|store|
 |lui $d,C|I|$d = C << 16|シフトは論理シフト. load upper immidiate (上位 16 bit をレジスタに格納) 下 16 bit は 0|
@@ -72,6 +71,7 @@
 
 プリアセンブリ
 mv $d $a => or $d $r0 $a
+subi => C を -1 倍しておく
 
 ## 命令語
 
@@ -97,7 +97,6 @@ sll と同じだが気にしなくていい.
 |命令|opecode|
 |:--|:--:|
 |addi|001000|
-|subi|011000|
 |lw  |100011|
 |sw  |101011|
 |lui |001111|
