@@ -62,6 +62,7 @@
 |slti $d,$a,C|I|$d = ($a < C)|signed 定数比較|
 |sllv $d,$a,$b|R|$d = $a << $b|論理shift|
 |sll $d,$a,C|R|$d = $a << C|定数論理shift. C は シフト量の値. |
+|sr1 $d,$a|R|$d = $a >> C|signed 割る 2 |
 |beq $d,$a,C|I|if ($d == $a) go to PC+4+4\*C|条件分岐 (bit =)|
 |bne $d,$a,C|I|if ($d != $a) go to PC+4+4\*C|条件分岐 (bit \neq)|
 |j C|J|PC = PC+4[31:28] . C\*4|指定されたアドレスに無条件ジャンプ. PC = {PC + 4 の上位 4 bit, 0 が 28 bit} + C * 4. C は signed.|
@@ -88,6 +89,7 @@ sll と同じだが気にしなくていい.
 |or  |100101|
 |slt |101010|
 |sllv|000100|
+|sr1 |001100|
 |sll |000000|
 |jr  |001000|
 |jalr|001111|
