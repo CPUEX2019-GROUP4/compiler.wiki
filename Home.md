@@ -122,14 +122,15 @@ sll と同じだが気にしなくていい.
 
 |命令|形式|意味|詳細|
 |:--|:--:|:--|:--|
-|fneg $d,$a|R|$d = - $a|- 1 倍(最悪なくても$d = (%d - %d) - $a) で実現. それか 0 で初期化する命令を作って $a を引くか.|
-|fadd $d,$a,$b|R|$d = $a + $b|単精度加算|
-|fsub $d,$a,$b|R|$d = $a - $b|減算|
-|fmul $d,$a,$b|R|$d = $a * $b|乗算|
-|fdiv $d,$a,$b|R|$d = $a / $b|除算|
-|lwcZ $d,$a,CONST|I|$d = Memory[$a + CONST]|load|
-|swcZ $d,$a,CONST|I|Memory[$a + CONST] = $d|store|
-|fclt $a,$b|R|if ($a < $b) cond=1; else cond=0|浮動小数点数 2 つを大小比較し, $bの方が小さければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d は 0埋め.)|
+|fneg $fd,$fa|R|$fd = - $fa|- 1 倍(最悪なくても$d = (%fd - %fd) - $fa) で実現. それか 0 で初期化する命令を作って $fa を引くか.|
+|fadd $fd,$fa,$fb|R|$fd = $fa + $fb|単精度加算|
+|fsub $fd,$fa,$fb|R|$fd = $fa - $fb|減算|
+|fmul $fd,$fa,$fb|R|$fd = $fa * $fb|乗算|
+|fdiv $fd,$fa,$fb|R|$fd = $fa / $fb|除算|
+|lwcZ $fd,$a,CONST|I|$fd = Memory[$a + CONST]|load|
+|swcZ $fd,$a,CONST|I|Memory[$a + CONST] = $fd|store|
+|fclt $fa,$fb|R|if ($fa < $fb) cond=1; else cond=0|浮動小数点数 2 つを大小比較し, $bの方が小さければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d は 0埋め.)|
+|fcz $fa|R|if ($fa = 0.0) cond=1; else cond=0|浮動小数点数 fa と 0.0 を equal 判定し, 等しければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d, $b は 0埋め.)|
 |bc1t 100|i| if (cond == 1) go to PC+4+100|浮動小数点条件ビットが1ならPC相対（即値）で分岐|
 |bc1f 100|i| if (cond == 0) go to PC+4+100|浮動小数点条件ビットが0ならPC相対（即値）で分岐|
 
@@ -145,6 +146,7 @@ opecode は 010001.
 |fmul|000010|
 |fdiv|000011|
 |fclt|100000|
+|fclt|101000|
 
 #### I
 
