@@ -52,8 +52,8 @@
 |nop||nothing|sll $r0,$r,0 で代用可能|
 |add $d,$a,$b|R|$d = $a + $b|加算|
 |sub $d,$a,$b|R|$d = $a - $b|減算|
-|div2 $d,$a,$b|R|$d = $a / 2|2で整数算術除算. 切り捨て.|
-|div10 $d,$a,$b|R|$d = $a / 10|10で整数算術除算. 切り捨て.|
+|div2 $d,$a|R|$d = $a / 2|2で整数算術除算. 切り捨て.$b は使わない. 0で埋める.|
+|div10 $d,$a|R|$d = $a / 10|10で整数算術除算. 切り捨て.$b は使わない.|
 |addi $d,$a,C|I|$d = $a + C (signed)|定数加算|
 |lw $d,$a,C|I|$d = Memory[$a + C]|load|
 |sw $d,$a,C|I|Memory[$a + C] = $d|store|
