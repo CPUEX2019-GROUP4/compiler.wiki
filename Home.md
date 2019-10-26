@@ -124,6 +124,8 @@ sll と同じだが気にしなくていい.
 
 |命令|形式|意味|詳細|
 |:--|:--:|:--|:--|
+|ftoi $a,$f|I|$a = int of $f|float を int へ変換|
+|itof $f,$a|I|$f = float of $a|int を float へ変換|
 |fneg $fd,$fa|R|$fd = - $fa|- 1 倍(最悪なくても$d = (%fd - %fd) - $fa) で実現. それか 0 で初期化する命令を作って $fa を引くか.|
 |fadd $fd,$fa,$fb|R|$fd = $fa + $fb|単精度加算|
 |fsub $fd,$fa,$fb|R|$fd = $fa - $fb|減算|
@@ -154,6 +156,8 @@ opecode は 010001.
 
 |命令|opecode|
 |:--|:--:|
+|ftoi|011100|
+|itof|011101|
 |lwcZ|110000|
 |swcZ|111000|
 |bc1t|010011|
