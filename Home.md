@@ -137,6 +137,13 @@ sll と同じだが気にしなくていい.
 |fcz $fa|R|if ($fa = 0.0) cond=1; else cond=0|浮動小数点数 fa と 0.0 を equal 判定し, 等しければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d, $b は 0埋め.)|
 |bc1t 100|i| if (cond == 1) go to PC+4+100|浮動小数点条件ビットが1ならPC相対（即値）で分岐|
 |bc1f 100|i| if (cond == 0) go to PC+4+100|浮動小数点条件ビットが0ならPC相対（即値）で分岐|
+|flui $fd,C|I|$fd = C << 16|シフトは論理シフト. load upper immidiate (上位 16 bit をレジスタに格納) 下 16 bit は 0|
+|fori $fd,$fa,C|I|$fd = $fa \| C|定数 bit OR.|
+
+flui f0 aaa
+fori f0 f0 bbb
+で, f0 に aaabbb
+が格納される.
 
 #### R
 
