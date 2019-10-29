@@ -139,6 +139,7 @@ sll と同じだが気にしなくていい.
 |bc1f 100|i| if (cond == 0) go to PC+4+100|浮動小数点条件ビットが0ならPC相対（即値）で分岐|
 |flui $fd,C|I|$fd = C << 16|シフトは論理シフト. load upper immidiate (上位 16 bit をレジスタに格納) 下 16 bit は 0|
 |fori $fd,$fa,C|I|$fd = $fa \| C|定数 bit OR.|
+|fmv $fd,$fa|R|$fd = $fa|move|
 
 ```flui f0 aaa```
 ```fori f0 f0 bbb```
@@ -158,6 +159,7 @@ opecode は 010001.
 |fdiv|000011|
 |fclt|100000|
 |fcz|101000|
+|fmv|000110|
 
 #### I
 
