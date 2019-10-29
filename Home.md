@@ -124,8 +124,8 @@ sll と同じだが気にしなくていい.
 
 |命令|形式|意味|詳細|
 |:--|:--:|:--|:--|
-|ftoi $a,$f|I|$a = int of $f|float を int へ変換. 即値 は 0.|
-|itof $f,$a|I|$f = float of $a|int を float へ変換. 即値 は 0.|
+|ftoi $rd,$fa|I|$rd = int of $fa|float を int へ変換. 即値 は 0.|
+|itof $fd,$ra|I|$fd = float of $ra|int を float へ変換. 即値 は 0.|
 |fneg $fd,$fa|R|$fd = - $fa|- 1 倍(最悪なくても$d = (%fd - %fd) - $fa) で実現. それか 0 で初期化する命令を作って $fa を引くか.|
 |fadd $fd,$fa,$fb|R|$fd = $fa + $fb|単精度加算|
 |fsub $fd,$fa,$fb|R|$fd = $fa - $fb|減算|
