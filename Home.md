@@ -139,11 +139,13 @@ sll と同じだが気にしなくていい.
 |flui $fd,C|I|$fd = C << 16|シフトは論理シフト. load upper immidiate (上位 16 bit をレジスタに格納) 下 16 bit は 0|
 |fori $fd,$fa,C|I|$fd = $fa \| C|定数 bit OR.|
 |fmv $fd,$fa|R|$fd = $fa|move|
+|sqrt_init $fd,$fa|R|$fd = sqrt_init $fa|sqrt を求める初期値を返す.|
 
 ```flui f0 aaa```
 ```fori f0 f0 bbb```
 で, f0 に aaabbb
 が格納される.(この使い方しかしない予定)
+flui のみの場合はある.
 
 #### R
 
@@ -159,6 +161,7 @@ opecode は 010001.
 |fclt|100000|
 |fcz|101000|
 |fmv|000110|
+|sqrt_init|110000|
 
 #### I
 
