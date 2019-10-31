@@ -179,9 +179,11 @@ opecode は 010001.
 |命令|形式|意味|詳細|
 |:--|:--:|:--|:--|
 |out $d,C|I|out ($d + C)[7:0]|$d レジスタに格納された値と即値 C の和の下 8 桁を出力.($a は不使用)|
-
-in 命令は未決定.(ごめん)
+|inint $rd|R|input 32 bit|input buffer(ファイル)から次の 32bit を rd に格納|
+|inflt $fd|R|input 32 bit|input buffer(ファイル)から次の 32bit を fd に格納|
 
 |命令|opecode|
 |:--|:--|
 |out|111111|
+|inint|011000|
+|inflt|011001|
