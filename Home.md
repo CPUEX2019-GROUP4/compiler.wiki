@@ -132,7 +132,7 @@ sll と同じだが気にしなくていい.
 |fdiv $fd,$fa,$fb|R|$fd = $fa / $fb|除算|
 |lwcZ $fd,$a,CONST|I|$fd = Memory[$a + CONST]|load|
 |swcZ $fd,$a,CONST|I|Memory[$a + CONST] = $fd|store|
-|fclt $fa,$fb|R|if ($fa < $fb) cond=1; else cond=0|浮動小数点数 2 つを大小比較し, $bの方が小さければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d は 0埋め.)|
+|fclt $fa,$fb|R|if ($fa < $fb) cond=1; else cond=0|浮動小数点数 2 つを大小比較し, $aの方が小さければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d は 0埋め.)|
 |fcz $fa|R|if ($fa = 0.0) cond=1; else cond=0|浮動小数点数 fa と 0.0 を equal 判定し, 等しければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d, $b は 0埋め.)|
 |bc1t 100|i| if (cond == 1) go to PC+4+100|浮動小数点条件ビットが1ならPC相対（即値）で分岐|
 |bc1f 100|i| if (cond == 0) go to PC+4+100|浮動小数点条件ビットが0ならPC相対（即値）で分岐|
