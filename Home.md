@@ -140,6 +140,7 @@ sll と同じだが気にしなくていい.
 |fori $fd,$fa,C|I|$fd = $fa \| C|定数 bit OR.|
 |fmv $fd,$fa|R|$fd = $fa|move|
 |sqrt_init $fd,$fa|R|$fd = sqrt_init $fa|sqrt を求める初期値を返す.|
+|finv_init $fd,$fa|R|$fd = finv_init $fa|sqrt を求める初期値を返す.|
 
 ```flui f0 aaa```
 ```fori f0 f0 bbb```
@@ -162,6 +163,7 @@ opecode は 010001.
 |fcz|101000|
 |fmv|000110|
 |sqrt_init|110000|
+|fdiv_init|111000|
 
 #### I
 
