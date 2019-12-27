@@ -134,8 +134,8 @@ sll と同じだが気にしなくていい.
 |fsub $fd,$fa,$fb|R|$fd = $fa - $fb|減算|
 |fmul $fd,$fa,$fb|R|$fd = $fa * $fb|乗算|
 |fdiv $fd,$fa,$fb|R|$fd = $fa / $fb|除算|
-|lwcZ $fd,$a,CONST|I|$fd = Memory[$a + CONST]|load|
-|swcZ $fd,$a,CONST|I|Memory[$a + CONST] = $fd|store|
+|flw $fd,$a,CONST|I|$fd = Memory[$a + CONST]|load|
+|fsw $fd,$a,CONST|I|Memory[$a + CONST] = $fd|store|
 |fclt $fa,$fb|R|if ($fa < $fb) cond=1; else cond=0|浮動小数点数 2 つを大小比較し, $aの方が小さければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d は 0埋め.)|
 |fcz $fa|R|if ($fa = 0.0) cond=1; else cond=0|浮動小数点数 fa と 0.0 を equal 判定し, 等しければFPUのステータスレジスタの条件ビットを1に, そうでなければ0にセットする.($d, $b は 0埋め.)|
 |bc1t 100|i| if (cond == 1) go to PC+4+100|浮動小数点条件ビットが1ならPC相対（即値）で分岐|
@@ -145,6 +145,8 @@ sll と同じだが気にしなくていい.
 |fmv $fd,$fa|R|$fd = $fa|move|
 |sqrt_init $fd,$fa|R|$fd = sqrt_init $fa|sqrt を求める初期値を返す.|
 |finv_init $fd,$fa|R|$fd = finv_init $fa|sqrt を求める初期値を返す.|
+|flwab $fd,$ra,$rb|R|$fd = M[$ra+$rb] as float.(2nd で追加)|
+|fswab $fd,$ra,$rb|R|M[$ra+$rb] = $fd.(2nd で追加)|
 
 ```flui f0 aaa```
 ```fori f0 f0 bbb```
@@ -168,6 +170,8 @@ opecode は 010001.
 |fmv|000110|
 |sqrt_init|110000|
 |fdiv_init|111000|
+|flwab|110011|
+|fswab|111011|
 
 #### I
 
@@ -175,8 +179,8 @@ opecode は 010001.
 |:--|:--:|
 |ftoi|011100|
 |itof|011101|
-|lwcZ|110000|
-|swcZ|111000|
+|flw|110000|
+|fsw|111000|
 |bc1t|010011|
 |bc1f|010101|
 |flui |111100|
