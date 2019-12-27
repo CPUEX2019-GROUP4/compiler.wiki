@@ -145,8 +145,8 @@ sll と同じだが気にしなくていい.
 |fmv $fd,$fa|R|$fd = $fa|move|
 |sqrt_init $fd,$fa|R|$fd = sqrt_init $fa|sqrt を求める初期値を返す.|
 |finv_init $fd,$fa|R|$fd = finv_init $fa|sqrt を求める初期値を返す.|
-|flwab $fd,$ra,$rb|R|$fd = M[$ra+$rb] as float.(2nd で追加)|
-|fswab $fd,$ra,$rb|R|M[$ra+$rb] = $fd.(2nd で追加)|
+|flwab $fd,$ra,$rb|R|$fd = M[$ra+$rb]|2nd で追加.|
+|fswab $fd,$ra,$rb|R|M[$ra+$rb] = $fd|2nd で追加.|
 
 ```flui f0 aaa```
 ```fori f0 f0 bbb```
