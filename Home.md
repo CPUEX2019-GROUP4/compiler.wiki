@@ -69,8 +69,8 @@
 |jr $d|R|goto address $d|指定したレジスタが示すアドレスに無条件ジャンプ|
 |jal C|J|$31 = PC + 4; PC = PC+4[31:28] . C\*4|リンクレジスタ($31)にリターンアドレスを格納してジャンプする. プロシージャからの復帰は jr で行う. PC の処理は j と同じ.|
 |jalr $d|R|$31 = PC + 4; goto address $d|リンクレジスタ($31)にリターンアドレスを格納して指定したレジスタが示すアドレスに無条件ジャンプ|
-|lwab $d,$a,$b| $d = Memory[$a+$b]|
-|swab $d,$a,$b| Memory[$a+$b] = $d|
+|lwab $d,$a,$b| R | $d = Memory[$a+$b]| 2ndで追加。|
+|swab $d,$a,$b| R | Memory[$a+$b] = $d| 2ndで追加。|
 
 プリアセンブリ
 mv $d $a => or $d $r0 $a
