@@ -129,7 +129,7 @@ sll と同じだが気にしなくていい.
 
 |命令|形式|意味|詳細|
 |:--|:--:|:--|:--|
-|fabs $fd,$fa|R|$fd = abs($fa)|2ndで追加.|
+|fabs $fd,$fa|I|$fd = abs($fa)|2ndで追加.|
 |feq $fa,$fb|R|cond = ($fa == $fb)|2ndで追加.|
 |ftoi $rd,$fa|I|$rd = int of $fa|float を int へ変換. 即値 は 0.|
 |itof $fd,$ra|I|$fd = float of $ra|int を float へ変換. 即値 は 0.|
