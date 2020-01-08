@@ -60,11 +60,13 @@
 |or $d,$a,$b|R|$d = $a \| $b|bit OR|
 |ori $d,$a,C|I|$d = $a \| C|定数 bit OR|
 |slt $d,$a,$b|R|$d = ($a < $b)|signed 比較|
+|seq $d,$a,$b|R|$d = ($a == $b)|signed 比較. 2ndで追加.|
 |slti $d,$a,C|I|$d = ($a < C)|signed 定数比較|
 |sllv $d,$a,$b|R|$d = $a << $b|論理shift|
 |sll $d,$a,C|R|$d = $a << C|定数論理shift. C は シフト量の値. |
 |beq $d,$a,C|I|if ($d == $a) go to PC+4+4\*C|条件分岐 (bit =)|
 |bne $d,$a,C|I|if ($d != $a) go to PC+4+4\*C|条件分岐 (bit \neq)|
+|blt $d,$a,C|I|if ($d < $a) go to PC+4+4\*C|2ndで追加||
 |j C|J|PC = PC+4[31:28] . C\*4|指定されたアドレスに無条件ジャンプ. PC = {PC + 4 の上位 4 bit, 0 が 28 bit} + C * 4. C は signed.|
 |jr $d|R|goto address $d|指定したレジスタが示すアドレスに無条件ジャンプ|
 |jal C|J|$31 = PC + 4; PC = PC+4[31:28] . C\*4|リンクレジスタ($31)にリターンアドレスを格納してジャンプする. プロシージャからの復帰は jr で行う. PC の処理は j と同じ.|
@@ -127,6 +129,8 @@ sll と同じだが気にしなくていい.
 
 |命令|形式|意味|詳細|
 |:--|:--:|:--|:--|
+|fabs $fd,$fa|R|$fd = abs($fa)|2ndで追加.|
+|feq $fa,$fb|R|cond = ($fa == $fb)|2ndで追加.|
 |ftoi $rd,$fa|I|$rd = int of $fa|float を int へ変換. 即値 は 0.|
 |itof $fd,$ra|I|$fd = float of $ra|int を float へ変換. 即値 は 0.|
 |fneg $fd,$fa|R|$fd = - $fa|- 1 倍(最悪なくても$d = (%fd - %fd) - $fa) で実現. それか 0 で初期化する命令を作って $fa を引くか.|
